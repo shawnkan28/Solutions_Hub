@@ -56,11 +56,11 @@
 	<div style="display: flex; flex-direction: column; width: 100%; gap: 15px;">
 		<div class="line"></div>
 		<div class="stats">
-			<div style="display: flex; align-items: center; gap: 10px;">
+			<div class="stat-line" style="display: flex; align-items: center; gap: 10px;">
 				<span class="dot green" style="margin-bottom: 1px;"></span>
 				<div class="value">{stats.hostname}</div>
 			</div>
-			<div>
+			<div class="stat-line">
 				<div>
 					<label for="">CPU</label>
 					<div class="value">{stats?.cpu.toFixed(0)}%</div>
@@ -76,7 +76,7 @@
 					></span>
 				</div>
 			</div>
-			<div>
+			<div class="stat-line">
 				<div>
 					<label for="">RAM</label>
 					<div class="value">
@@ -94,7 +94,7 @@
 					></span>
 				</div>
 			</div>
-			<div>
+			<div class="stat-line">
 				<div>
 					<label for="">TEMP</label>
 					<div class="value">{stats.temp?.toFixed(1) ?? '-'}°C</div>
@@ -110,7 +110,7 @@
 					></span>
 				</div>
 			</div>
-			<div>
+			<div class="stat-line">
 				<div>
 					<label for="">DISK</label>
 					<div class="value">{gb(stats.disk.free)} <span class="sub">GB free</span></div>
@@ -307,9 +307,10 @@
 		align-items: flex-end;
 		display: flex;
 		gap: 20px;
+		flex-wrap: wrap;
 	}
-	.stats > div {
-		flex: 1;
+	.stats .stat-line {
+		flex: 1 1 150px;
 	}
 	.stats > div > div {
 		flex: 1;
