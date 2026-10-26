@@ -35,7 +35,7 @@
 		<div><span class="desc">{data.desc}</span></div>
 		<div style="flex: 1;"></div>
 		<div style="display: flex; justify-content: space-between;">
-			<span class="href">↗ {data.href.replace('http://', '')}</span>
+			<div class="href">↗ {data.href.replace('http://', '')}</div>
 			<div class="open-btn">
 				Open<svg
 					viewBox="0 0 24 24"
@@ -120,6 +120,10 @@
 		color: var(--color-hyper);
 		font-family: var(--font-family-codish);
 		font-size: 0.8rem;
+		white-space: nowrap;
+		width: 65%;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	.open-btn {
 		width: 80px;

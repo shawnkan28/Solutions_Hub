@@ -27,22 +27,22 @@ export const apps = [
         href: `http://${siteURL}:2283`,
         styleVar: '--color-border: rgba(66, 80, 175, 0.22); --color-base: #4250af; --color-bg: #202237; --color-hyper: #979fd3;'
     },
-    // {
-    //     id: 4,
-    //     sn: 'TBD',
-    //     title: '',
-    //     desc: '',
-    //     href: '',
-    //     styleVar: '--color-border: rgba(74, 127, 212, 0.22); --color-base: #4a7fd4; --color-bg: #21293d; --color-hyper: #9cb9e7;'
-    // },
-    // {
-    //     id: 5,
-    //     sn: 'TBD',
-    //     title: '',
-    //     desc: '',
-    //     href: '',
-    //     styleVar: '--color-border: rgba(155, 107, 201, 0.22); --color-base: #9b6bc9; --color-bg: #2d263b; --color-hyper: #c8aee1;'
-    // },
+    {
+        id: 4,
+        sn: '04',
+        title: 'Syncthing',
+        desc: 'The RPI syncthing Management. Syncthing needs to be managed both on the client side and the server side',
+        href: `http://${siteURL}:8384`,
+        styleVar: '--color-border: rgba(74, 127, 212, 0.22); --color-base: #4a7fd4; --color-bg: #21293d; --color-hyper: #9cb9e7;'
+    },
+    {
+        id: 5,
+        sn: '05',
+        title: 'Tailscale',
+        desc: 'Manage the network Setup here.',
+        href: 'https://console.tailscale.com/admin/machines',
+        styleVar: '--color-border: rgba(155, 107, 201, 0.22); --color-base: #9b6bc9; --color-bg: #2d263b; --color-hyper: #c8aee1;'
+    },
     // {
     //     id: 6,
     //     sn: 'TBD',
