@@ -43,12 +43,12 @@ export const apps = [
         href: 'https://console.tailscale.com/admin/machines',
         styleVar: '--color-border: rgba(155, 107, 201, 0.22); --color-base: #9b6bc9; --color-bg: #2d263b; --color-hyper: #c8aee1;'
     },
-    // {
-    //     id: 6,
-    //     sn: 'TBD',
-    //     title: '',
-    //     desc: '',
-    //     href: '',
-    //     styleVar: '--color-border: rgba(232, 90, 60, 0.22); --color-base: #e85a3c; --color-bg: #392426; --color-hyper: #f2a494;'
-    // }
+    {
+        id: 6,
+        sn: '06',
+        title: 'Asset Management',
+        desc: 'Store all my wishlist and owned Merchandise like Figures/ Acrylic Stands/ Badges/ Key chains',
+        href: `http://${siteURL}:8082`,
+        styleVar: '--color-border: rgba(232, 90, 60, 0.22); --color-base: #e85a3c; --color-bg: #392426; --color-hyper: #f2a494;'
+    }
 ];
