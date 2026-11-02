@@ -680,6 +680,82 @@
 		}
 		.slot-desc { margin: 0.15rem 0 0; font-size: 0.8rem; }
 
+		/* ======================================================================
+		   Backups
+		   ====================================================================== */
+		.section-head .demo {
+			font-family: var(--font-mono);
+			letter-spacing: 0;
+			text-transform: none;
+			color: var(--warn);
+		}
+		.grid-backups { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+		.grid-backups > li { min-width: 0; }
+		.backup {
+			flex: 1;
+			min-width: 0; /* let the nowrap target ellipsize instead of widening the card */
+			display: flex;
+			flex-direction: column;
+			gap: 0.75rem;
+			padding: 1rem 1.1rem;
+			border-radius: var(--radius-md);
+			background: var(--surface);
+			border: 1px solid var(--border);
+			box-shadow: var(--shadow);
+		}
+		.backup[data-state='failed'] { border-color: color-mix(in srgb, var(--down) 45%, transparent); }
+		.backup[data-state='stale'] { border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+		.backup-top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.5rem;
+		}
+		.backup-name {
+			margin: 0;
+			font-family: var(--font-display);
+			font-size: 1.05rem;
+			font-weight: 700;
+			letter-spacing: -0.01em;
+		}
+		.backup-target {
+			margin: 0.15rem 0 0;
+			font-family: var(--font-mono);
+			font-size: 0.72rem;
+			color: var(--text-faint);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		.backup-top > div { min-width: 0; }
+		.backup .status { flex-shrink: 0; }
+		.status[data-state='ok'] .dot { background: var(--ok); }
+		.status[data-state='failed'] .dot { background: var(--down); }
+		.status[data-state='stale'] .dot { background: var(--warn); }
+		.status[data-state='running'] .dot { background: var(--warn); animation: blink 1s ease-in-out infinite; }
+		.backup-meta {
+			display: flex;
+			justify-content: space-between;
+			gap: 0.5rem;
+			font-family: var(--font-mono);
+			font-size: 0.72rem;
+			color: var(--text-muted);
+		}
+		/* one bar per recent run, oldest → newest */
+		.backup-history {
+			display: flex;
+			gap: 3px;
+			height: 18px;
+		}
+		.backup-history span {
+			flex: 1;
+			border-radius: 3px;
+			background: var(--pending);
+			opacity: 0.5;
+		}
+		.backup-history span[data-r='ok'] { background: var(--ok); opacity: 0.85; }
+		.backup-history span[data-r='failed'] { background: var(--down); opacity: 1; }
+
 		.empty {
 			display: none;
 			padding: 2.5rem 1rem;
@@ -839,6 +915,11 @@
 				</div>
 				<ul class="grid grid-live" id="live"></ul>
 				<div class="empty" id="empty">No apps match “<span id="empty-q"></span>”.</div>
+			</section>
+
+			<section class="section" aria-labelledby="backups-head">
+				<h2 class="section-head" id="backups-head">Backups <span class="count" id="backup-count"></span><span class="demo" id="backup-demo" hidden>demo</span></h2>
+				<ul class="grid grid-backups" id="backups" aria-live="polite"></ul>
 			</section>
 
 			<section class="section" aria-labelledby="slots-head" id="slots-section">
@@ -1039,6 +1120,70 @@
 		}
 		loadStats();
 		setInterval(loadStats, 5000);
+
+		// ---------- backups (served by the hub's /api/backups endpoint) ----------
+		// Expected shape: [{ name, target, status: 'ok'|'failed'|'running', lastRun: ISO string,
+		//                    size?: bytes, history?: ['ok'|'failed', ...] oldest → newest }]
+		const STALE_MS = 26 * 3600 * 1000; // a daily job that hasn't run in >26h is overdue
+		const ago = (iso) => {
+			const m = Math.round((Date.now() - new Date(iso)) / 60000);
+			if (m < 1) return 'just now';
+			if (m < 60) return `${m}m ago`;
+			if (m < 1440) return `${Math.floor(m / 60)}h ago`;
+			return `${Math.floor(m / 1440)}d ago`;
+		};
+		const backupState = (b) =>
+			b.status === 'ok' && Date.now() - new Date(b.lastRun) > STALE_MS ? 'stale' : b.status;
+		const backupLabel = { ok: 'Healthy', failed: 'Failed', running: 'Running', stale: 'Overdue' };
+
+		const hoursAgo = (h) => new Date(Date.now() - h * 3600 * 1000).toISOString();
+		const demoBackups = () => [
+			{ name: 'Immich library', target: 'rpi → nas:/backups/immich', status: 'ok', lastRun: hoursAgo(3.2), size: 212.4 * GiB, history: Array(14).fill('ok') },
+			{ name: 'App databases', target: 'pg_dump → b2:homebase-db', status: 'ok', lastRun: hoursAgo(0.6), size: 1.8 * GiB, history: [...Array(10).fill('ok'), 'failed', 'ok', 'ok', 'ok'] },
+			{ name: 'Docker volumes', target: 'restic → nas:/backups/volumes', status: 'failed', lastRun: hoursAgo(7), size: 14.2 * GiB, history: [...Array(12).fill('ok'), 'failed', 'failed'] },
+			{ name: 'Config snapshot', target: '/etc + compose → git', status: 'ok', lastRun: hoursAgo(41), size: 0.02 * GiB, history: [...Array(12).fill('ok'), null, null] }
+		];
+
+		const backupsEl = document.getElementById('backups');
+		function renderBackups(list, isLive) {
+			document.getElementById('backup-count').textContent = String(list.length).padStart(2, '0');
+			document.getElementById('backup-demo').hidden = isLive;
+			backupsEl.innerHTML = list.map((b) => {
+				const state = backupState(b);
+				const size = b.size == null ? '' : b.size < GiB ? `${(b.size / 1024 ** 2).toFixed(0)} MB` : `${gb(b.size)} GB`;
+				const history = (b.history || []).slice(-14).map((r) => `<span data-r="${esc(r ?? '')}"></span>`).join('');
+				return `
+				<li>
+					<div class="backup" data-state="${state}">
+						<div class="backup-top">
+							<div>
+								<h3 class="backup-name">${esc(b.name)}</h3>
+								<p class="backup-target">${esc(b.target || '')}</p>
+							</div>
+							<span class="status" data-state="${state}"><span class="dot"></span><span class="label">${backupLabel[state] || esc(state)}</span></span>
+						</div>
+						${history ? `<div class="backup-history" aria-label="Recent runs">${history}</div>` : ''}
+						<div class="backup-meta">
+							<span title="${esc(new Date(b.lastRun).toLocaleString())}">${b.status === 'running' ? 'started' : 'last'} ${ago(b.lastRun)}</span>
+							<span>${size}</span>
+						</div>
+					</div>
+				</li>`;
+			}).join('');
+		}
+
+		let backupsCache = null;
+		async function loadBackups() {
+			try {
+				const res = await fetch('/api/backups', { cache: 'no-store' });
+				if (!res.ok) throw new Error(res.statusText);
+				renderBackups(await res.json(), true);
+			} catch {
+				renderBackups((backupsCache ??= demoBackups()), false);
+			}
+		}
+		loadBackups();
+		setInterval(loadBackups, 60000);
 
 		// ---------- search ----------
 		const search = document.getElementById('search');

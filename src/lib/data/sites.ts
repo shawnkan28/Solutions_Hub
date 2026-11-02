@@ -38,9 +38,9 @@ export const apps = [
     {
         id: 5,
         sn: '05',
-        title: 'Tailscale',
-        desc: 'Manage the network Setup here.',
-        href: 'https://console.tailscale.com/admin/machines',
+        title: 'Jellyfin',
+        desc: 'All my Media is stored here. Vidoes of Hololive Concerts etc.',
+        href: 'http://${siteURL}:8096',
         styleVar: '--color-border: rgba(155, 107, 201, 0.22); --color-base: #9b6bc9; --color-bg: #2d263b; --color-hyper: #c8aee1;'
     },
     {
