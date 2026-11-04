@@ -40,7 +40,7 @@ export const apps = [
         sn: '05',
         title: 'Jellyfin',
         desc: 'All my Media is stored here. Vidoes of Hololive Concerts etc.',
-        href: 'http://${siteURL}:8096',
+        href: `http://${siteURL}:8096`,
         styleVar: '--color-border: rgba(155, 107, 201, 0.22); --color-base: #9b6bc9; --color-bg: #2d263b; --color-hyper: #c8aee1;'
     },
     {
