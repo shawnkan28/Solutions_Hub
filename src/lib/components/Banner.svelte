@@ -4,13 +4,13 @@
 		online = 0,
 		totalOnline = 0,
 		offline = 0,
-		slots = 0
+		cats = 0
 	}: {
 		timelabel: string;
 		online?: number;
 		totalOnline?: number;
 		offline?: number;
-		slots?: number;
+		cats?: number;
 	} = $props();
 
 	type Stats = {
@@ -156,8 +156,8 @@
 				<span class="accent">{offline}</span>
 			</div>
 			<div class="card">
-				<div><span class="dot"></span>SLOTS</div>
-				<span class="accent">{slots}</span>
+				<div><span class="dot"></span>CATEGORIES</div>
+				<span class="accent">{cats}</span>
 			</div>
 		</div>
 		<div style="display: flex; flex-direction: row-reverse;">

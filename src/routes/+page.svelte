@@ -44,7 +44,7 @@
 			totalOnline={apps.length}
 			online={numOnline}
 			offline={numOffline}
-			slots={6}
+			cats={0}
 		/>
 
 		<!-- SEARCH BAR -->
@@ -54,10 +54,11 @@
 		<AppCard {statuses} />
 
 		<!-- EMPTY SLOTS  -->
-		<SectionHead title="open slots" displayNum={6 - apps.length}>TEST</SectionHead>
-		<EmptyCard numEmpty={6 - apps.length} />
+		<!-- <SectionHead title="open slots" displayNum={6 - apps.length} />
+		<EmptyCard numEmpty={6 - apps.length} /> -->
 
-		<div style="flex: 1;"></div>
+		<!-- Extra Padding between rows -->
+		<div></div>
 
 		<!-- CONFIG -->
 		<Configs />

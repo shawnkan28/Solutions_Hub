@@ -1,4 +1,4 @@
-import tailscaleIcon from '$lib/assets/tailscale.svg';
+import tailscaleIcon from '$lib/assets/tailscale-light.svg';
 
 export const configs = [
     {
