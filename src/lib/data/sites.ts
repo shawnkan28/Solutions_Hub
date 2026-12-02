@@ -27,14 +27,14 @@ export const apps = [
         href: `http://${siteURL}:2283`,
         styleVar: '--color-border: rgba(66, 80, 175, 0.22); --color-base: #4250af; --color-bg: #202237; --color-hyper: #979fd3;'
     },
-    {
-        id: 4,
-        sn: '04',
-        title: 'Syncthing',
-        desc: 'The RPI syncthing Management. Syncthing needs to be managed both on the client side and the server side',
-        href: `http://${siteURL}:8384`,
-        styleVar: '--color-border: rgba(74, 127, 212, 0.22); --color-base: #4a7fd4; --color-bg: #21293d; --color-hyper: #9cb9e7;'
-    },
+    // {
+    //     id: 4,
+    //     sn: '04',
+    //     title: 'Syncthing',
+    //     desc: 'The RPI syncthing Management. Syncthing needs to be managed both on the client side and the server side',
+    //     href: `http://${siteURL}:8384`,
+    //     styleVar: '--color-border: rgba(74, 127, 212, 0.22); --color-base: #4a7fd4; --color-bg: #21293d; --color-hyper: #9cb9e7;'
+    // },
     {
         id: 5,
         sn: '05',

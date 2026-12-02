@@ -4,8 +4,10 @@
 	import Banner from '$lib/components/Banner.svelte';
 	import favicon from '$lib/assets/homebase-icon.svg';
 	import AppCard from '$lib/components/AppCard.svelte';
+	import Configs from '$lib/components/Configs.svelte';
 	import EmptyCard from '$lib/components/EmptyCard.svelte';
 	import { onMount } from 'svelte';
+	import SectionHead from '$lib/components/SectionHead.svelte';
 
 	let statuses = $state<Record<number, boolean>>({});
 	let y = $state(0); // used to check if scrolled
@@ -52,18 +54,13 @@
 		<AppCard {statuses} />
 
 		<!-- EMPTY SLOTS  -->
-		<div class="section">
-			<span style="font-family: var(--font-family-codish);">
-				OPEN SLOTS
-				<span style="letter-spacing: 0; color: var(--text-faint);"
-					>{String(6 - apps.length).padStart(2, '0')}</span
-				>
-			</span>
-			<div class="line"></div>
-		</div>
+		<SectionHead title="open slots" displayNum={6 - apps.length}>TEST</SectionHead>
 		<EmptyCard numEmpty={6 - apps.length} />
 
 		<div style="flex: 1;"></div>
+
+		<!-- CONFIG -->
+		<Configs />
 
 		<!-- FOOTER -->
 		<div class="line"></div>
@@ -99,13 +96,7 @@
 {/snippet}
 
 {#snippet searchbar()}
-	<div class="section">
-		<span style="font-family: var(--font-family-codish);">
-			APPS <span style="letter-spacing: 0; color: var(--text-faint);"
-				>{String(apps.length).padStart(2, '0')}</span
-			>
-		</span>
-		<div class="line"></div>
+	<SectionHead title="apps" displayNum={apps.length}>
 		<div class="search">
 			<svg
 				viewBox="0 0 24 24"
@@ -117,7 +108,7 @@
 			>
 			<input type="text" placeholder="Find an app..." class="search-input" />
 		</div>
-	</div>
+	</SectionHead>
 {/snippet}
 
 <style>

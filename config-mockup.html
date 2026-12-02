@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Homebase Config Section</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			/* ---- src/lib/theme.css ---- */
+			:root {
+				font-size: 16px;
+				--text: #f2f0f7;
+				--text-accent: #a5a1b3;
+				--text-faint: #6f6b7d;
+				--bg-accent: rgba(30, 28, 38, 0.7);
+				--bg: #111015;
+				--border-color: rgba(255, 255, 255, 0.08);
+				--border-accent: rgba(255, 255, 255, 0.16);
+				--success: #1f9d6b;
+				--error: #d2475f;
+				--warning: #e0a020;
+				--neutral: #5c5868;
+				--font-family-codish: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				display: flex;
+				flex-direction: column;
+				padding: 0;
+				margin: 0;
+				color: var(--text);
+				font-family: 'DM Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+				background-color: #111015;
+				background-image:
+					radial-gradient(60rem 40rem at 100% -10%, rgba(232, 90, 122, 0.16), transparent 60%),
+					radial-gradient(50rem 40rem at -10% 0%, rgba(120, 90, 220, 0.18), transparent 60%);
+				height: 100vh;
+			}
+			button {
+				border: none;
+				background: none;
+				cursor: pointer;
+				margin: 0;
+				padding: 0;
+				color: inherit;
+				font: inherit;
+				text-align: inherit;
+				outline: none;
+			}
+			input:focus-visible {
+				outline: none;
+			}
+			.dot {
+				margin-top: 1px;
+				display: flex;
+				width: 7px;
+				height: 7px;
+				background: var(--neutral);
+				border-radius: 50%;
+			}
+			.dot.green {
+				background: var(--success);
+			}
+			.dot.red {
+				background: var(--error);
+			}
+			.line {
+				flex: 1;
+				min-width: 50px;
+				height: 0;
+				border-bottom: 1px solid var(--border-color);
+			}
+
+			/* ---- +page.svelte ---- */
+			.scroller {
+				display: flex;
+				flex-direction: column;
+				min-height: 0;
+				overflow-y: scroll;
+				overflow-x: hidden;
+				height: 100vh;
+			}
+			.page {
+				width: 100%;
+				max-width: 1250px;
+				margin: 0 auto;
+				padding-left: 20px;
+				padding-right: 20px;
+			}
+			.container {
+				display: flex;
+				flex-direction: column;
+				gap: 20px;
+				flex: 1;
+				padding-bottom: 20px;
+			}
+			.nav-wrapper {
+				position: sticky;
+				top: 0;
+				padding: 15px 0;
+				transition: all 0.4s ease;
+				border-bottom: 1px solid transparent;
+				z-index: 99;
+			}
+			.nav-wrapper.scrolled {
+				background: rgba(0, 0, 0, 0.3);
+				backdrop-filter: blur(16px) saturate(1.4);
+				border-bottom-color: var(--border-accent);
+			}
+			.nav {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+			}
+			.home-btn {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				font-weight: bold;
+				font-size: 1.1rem;
+			}
+			.logo {
+				width: 28px;
+				height: 28px;
+				border-radius: 8px;
+				background: linear-gradient(135deg, #e85a7a, #e0a020);
+			}
+			.timer {
+				border: 1px solid var(--border-color);
+				color: var(--text-accent);
+				padding: 10px 15px;
+				font-size: 0.9rem;
+				border-radius: 30px;
+				line-height: 1;
+				background: var(--bg-accent);
+				font-family: var(--font-family-codish);
+			}
+			.toggle-icon {
+				color: white;
+				width: 35px;
+				height: 35px;
+				border: 1px solid var(--border-color);
+				padding: 8px;
+				border-radius: 50%;
+				background: var(--bg-accent);
+			}
+			.section {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px 20px;
+				align-items: center;
+				font-size: 0.9rem;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				color: var(--text-accent);
+			}
+			.section .label {
+				font-family: var(--font-family-codish);
+			}
+			.section .count {
+				letter-spacing: 0;
+				color: var(--text-faint);
+			}
+			.search {
+				position: relative;
+				flex: 1 1 260px;
+			}
+			@media (min-width: 470px) {
+				.search {
+					max-width: 300px;
+				}
+			}
+			.search svg {
+				position: absolute;
+				width: 16px;
+				height: 16px;
+				color: var(--text-faint);
+				top: 50%;
+				left: 0.9rem;
+				transform: translateY(-50%);
+			}
+			.search-input {
+				width: 100%;
+				background: var(--bg-accent);
+				padding: 0.6rem 2.6rem 0.6rem 2.5rem;
+				font: inherit;
+				font-size: 0.9rem;
+				border-radius: 999px;
+				border: 1px solid var(--border-color);
+				color: var(--text);
+			}
+
+			/* ---- Banner.svelte ---- */
+			.banner {
+				position: relative;
+				isolation: isolate;
+				border: 1px solid var(--border-color);
+				border-radius: 20px;
+				padding: 3rem;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				background: rgba(30, 28, 38, 0.4);
+				overflow: hidden;
+				flex-wrap: wrap;
+				gap: 20px;
+			}
+			.banner::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+				background-size: 20px 20px;
+				-webkit-mask-image: linear-gradient(105deg, transparent 30%, #000 100%);
+				mask-image: linear-gradient(105deg, transparent 30%, #000 100%);
+			}
+			.banner::after {
+				content: '';
+				position: absolute;
+				top: -220px;
+				right: -140px;
+				width: 460px;
+				aspect-ratio: 1;
+				z-index: -1;
+				border-radius: 50%;
+				background: radial-gradient(closest-side, rgba(232, 90, 122, 0.26), rgba(224, 160, 32, 0.08) 60%, transparent);
+			}
+			.big-dot {
+				width: 15px;
+				height: 15px;
+				align-self: flex-end;
+				border-radius: 50%;
+				background: orange;
+			}
+			.left-side {
+				display: flex;
+				flex-direction: column;
+				flex: 1 1 400px;
+			}
+			.b-title {
+				margin: 0;
+				font-size: clamp(2.5rem, 8vw, 5.5rem);
+				line-height: 1;
+				letter-spacing: -0.035em;
+			}
+			.right-side {
+				flex: 1 1 400px;
+			}
+			.card-container {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(max(110px, (100% - 2 * 20px) / 3), 1fr));
+				gap: 20px;
+			}
+			.stat-card {
+				border: 1px solid var(--border-color);
+				padding: 1rem;
+				border-radius: 15px;
+				background: var(--bg-accent);
+				color: var(--text-accent);
+			}
+			.stat-card div {
+				display: flex;
+				align-items: center;
+				gap: 5px;
+				font-size: 0.7rem;
+				letter-spacing: 0.1em;
+				font-weight: 600;
+				margin-bottom: 5px;
+			}
+			.stat-card .accent {
+				font-size: 1.8rem;
+				font-weight: bold;
+				color: var(--text);
+			}
+
+			/* ---- AppCard.svelte ---- */
+			.app-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+				gap: 30px;
+			}
+			.card {
+				border: 1px solid var(--color-border);
+				background: var(--color-bg);
+				padding: 1.4rem 1.4rem 1.2rem;
+				border-radius: 22px;
+				height: 250px;
+				display: flex;
+				position: relative;
+				flex-direction: column;
+				transition: all ease 0.2s;
+				overflow: hidden;
+			}
+			.card:hover {
+				transform: translateY(-5px);
+				border-color: color-mix(in srgb, var(--color-base) 45%, transparent);
+				box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--color-base) 60%, transparent);
+			}
+			.card .bg-sn {
+				position: absolute;
+				top: 0.2rem;
+				right: 1rem;
+				font-weight: bold;
+				font-size: 6rem;
+				line-height: 1;
+				opacity: 0.1;
+				color: var(--color-base);
+				letter-spacing: -0.1em;
+			}
+			.card .sn {
+				background: var(--color-base);
+				font-family: var(--font-family-codish);
+				padding: 5px 10px;
+				border-radius: 8px;
+				font-size: 0.8rem;
+			}
+			.card .status {
+				display: flex;
+				align-items: center;
+				border-radius: 20px;
+				background: var(--bg-accent);
+				padding: 5px 15px;
+				gap: 5px;
+				line-height: 1;
+				color: var(--text-accent);
+				z-index: 2;
+			}
+			.card .title {
+				font-size: 1.5rem;
+				font-weight: bold;
+				width: 60%;
+				display: inline-block;
+			}
+			.card .desc {
+				color: var(--text-accent);
+			}
+			.card .href {
+				color: var(--color-hyper);
+				font-family: var(--font-family-codish);
+				font-size: 0.8rem;
+				white-space: nowrap;
+				width: 65%;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.open-btn {
+				background: var(--text);
+				color: var(--color-bg);
+				padding: 6px 12px;
+				border-radius: 50px;
+				font-weight: 600;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 2px;
+				font-size: 0.9rem;
+				transition: all ease 0.2s;
+				white-space: nowrap;
+			}
+			.card:hover .open-btn {
+				background: var(--color-base);
+				gap: 6px;
+				color: var(--text);
+			}
+			.open-btn svg {
+				margin-top: 2px;
+				width: 16px;
+				height: 16px;
+			}
+
+			/* =====================================================================
+			   NEW: scaling the apps section past 6
+			   ===================================================================== */
+			.app-grid {
+				grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+				gap: 24px;
+			}
+			.card {
+				height: 220px;
+				text-align: left;
+			}
+			.card .desc {
+				display: -webkit-box;
+				-webkit-line-clamp: 2;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+			}
+			.kbd {
+				position: absolute;
+				right: 0.8rem;
+				top: 50%;
+				transform: translateY(-50%);
+				font-family: var(--font-family-codish);
+				font-size: 0.7rem;
+				color: var(--text-faint);
+				border: 1px solid var(--border-color);
+				border-radius: 6px;
+				padding: 1px 6px;
+			}
+			.toolbar {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin-top: -6px;
+			}
+			.chips {
+				display: flex;
+				gap: 8px;
+				flex: 1;
+				min-width: 0;
+				overflow-x: auto;
+				scrollbar-width: none;
+			}
+			.chip {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				padding: 6px 12px;
+				border-radius: 999px;
+				border: 1px solid var(--border-color);
+				background: var(--bg-accent);
+				color: var(--text-accent);
+				font-size: 0.82rem;
+				white-space: nowrap;
+				transition: all 0.12s ease;
+			}
+			.chip span {
+				font-family: var(--font-family-codish);
+				font-size: 0.72rem;
+				color: var(--text-faint);
+			}
+			.chip:hover {
+				color: var(--text);
+				border-color: var(--border-accent);
+			}
+			.chip.active {
+				background: var(--text);
+				color: var(--bg);
+				border-color: var(--text);
+			}
+			.chip.active span {
+				color: var(--neutral);
+			}
+			.view-toggle {
+				display: flex;
+				padding: 3px;
+				border-radius: 999px;
+				border: 1px solid var(--border-color);
+				background: var(--bg-accent);
+				flex-shrink: 0;
+			}
+			.view-toggle button {
+				display: grid;
+				place-items: center;
+				width: 30px;
+				height: 26px;
+				border-radius: 999px;
+				color: var(--text-faint);
+			}
+			.view-toggle button svg {
+				width: 15px;
+				height: 15px;
+			}
+			.view-toggle button.active {
+				background: rgba(255, 255, 255, 0.1);
+				color: var(--text);
+			}
+			.chip:focus-visible,
+			.view-toggle button:focus-visible,
+			.card:focus-visible {
+				outline: 2px solid #7c8cf8;
+				outline-offset: 2px;
+			}
+
+			/* compact view: one slim row per app, fits ~3-4x more on screen */
+			.app-grid.compact {
+				grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+				gap: 12px;
+			}
+			.compact .card {
+				height: auto;
+				flex-direction: row;
+				align-items: center;
+				gap: 12px;
+				padding: 0.7rem 0.8rem;
+				border-radius: 14px;
+			}
+			.compact .card:hover {
+				transform: translateY(-2px);
+			}
+			.compact .card > * {
+				margin: 0 !important;
+			}
+			.compact .card .bg-sn,
+			.compact .card .desc-wrap,
+			.compact .card .spacer,
+			.compact .card .href,
+			.compact .card .status-label {
+				display: none;
+			}
+			.compact .card .head {
+				order: 0;
+			}
+			.compact .card .head .status {
+				display: none;
+			}
+			.compact .card .title-wrap {
+				flex: 1;
+				min-width: 0;
+			}
+			.compact .card .title {
+				font-size: 0.95rem;
+				width: auto;
+				display: block;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.compact .card .foot {
+				gap: 10px;
+			}
+			.compact .card .mini-dot {
+				display: flex;
+			}
+			.compact .card .open-btn {
+				padding: 5px 9px;
+				font-size: 0.8rem;
+			}
+			.card .mini-dot {
+				display: none;
+			}
+			.no-results {
+				padding: 2rem;
+				text-align: center;
+				color: var(--text-faint);
+				border: 1px dashed var(--border-accent);
+				border-radius: 15px;
+				font-size: 0.9rem;
+			}
+			@media (max-width: 520px) {
+				.timer {
+					display: none;
+				}
+				.banner {
+					padding: 1.6rem;
+				}
+			}
+
+			/* =====================================================================
+			   NEW: CONFIG section (would become src/lib/components/ConfigCard.svelte)
+			   ===================================================================== */
+			.config-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+				gap: 30px;
+			}
+			.config-card {
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 1rem 1.1rem;
+				border-radius: 15px;
+				border: 1px solid var(--border-color);
+				background: var(--bg-accent);
+				color: inherit;
+				text-decoration: none;
+				transition: all ease 0.2s;
+			}
+			.config-card:hover {
+				transform: translateY(-3px);
+				border-color: var(--border-accent);
+				box-shadow: 0 20px 40px -24px color-mix(in srgb, var(--accent, #7c8cf8) 60%, transparent);
+			}
+			.config-card .icon.svg {
+				display: grid;
+				place-items: center;
+				width: 48px;
+				height: 48px;
+				padding: 0;
+				color: var(--accent, var(--text));
+			}
+			.config-card .icon.svg svg {
+				width: 24px;
+				height: 24px;
+			}
+			.config-card:focus-visible {
+				outline: 2px solid #7c8cf8;
+				outline-offset: 3px;
+			}
+			.config-card .icon {
+				display: grid;
+				grid-template-columns: repeat(3, 6px);
+				gap: 4px;
+				padding: 11px;
+				border-radius: 12px;
+				background: #111015;
+				border: 1px solid var(--border-color);
+				flex-shrink: 0;
+			}
+			.config-card .icon i {
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--text);
+			}
+			.config-card .icon i.off {
+				opacity: 0.25;
+			}
+			.config-card .txt {
+				flex: 1;
+				min-width: 0;
+			}
+			.config-card .name {
+				font-weight: bold;
+				font-size: 1.05rem;
+			}
+			.config-card .sub {
+				font-family: var(--font-family-codish);
+				font-size: 0.75rem;
+				color: var(--text-faint);
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.config-card .go {
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				font-size: 0.85rem;
+				font-weight: 600;
+				padding: 6px 12px;
+				border-radius: 999px;
+				background: var(--text);
+				color: var(--bg);
+				transition: all ease 0.2s;
+				white-space: nowrap;
+			}
+			.config-card:hover .go {
+				background: var(--accent, #7c8cf8);
+				color: var(--text);
+				gap: 7px;
+			}
+			.config-card .go svg {
+				width: 14px;
+				height: 14px;
+			}
+			.new-tag {
+				font-family: 'DM Sans', sans-serif;
+				font-size: 0.65rem;
+				letter-spacing: 0.1em;
+				padding: 3px 8px;
+				border-radius: 999px;
+				background: rgba(124, 140, 248, 0.18);
+				color: #b7c0ff;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="scroller" id="scroller">
+			<!-- NAV BAR -->
+			<div class="nav-wrapper" id="nav">
+				<div class="nav page">
+					<button class="home-btn"><span class="logo"></span><span>Homebase</span></button>
+					<div style="display: flex; gap: 10px; align-items: center">
+						<div class="timer" id="clock">Wed 09:41 AM</div>
+						<button class="toggle-icon" aria-label="Toggle color theme">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="container page">
+				<!-- BANNER -->
+				<div class="banner">
+					<div class="left-side">
+						<span style="font-size: 0.9rem; color: var(--text-accent)">Good Morning</span>
+						<div style="display: flex"><h1 class="b-title">Homebase</h1><div class="big-dot"></div></div>
+						<span style="color: var(--text-accent); margin-top: 20px">Homelab dashboard.</span>
+					</div>
+					<div class="right-side">
+						<div class="card-container">
+							<div class="stat-card"><div><span class="dot green"></span>ONLINE</div><span class="accent" id="statOnline">0</span><span style="color: var(--text-faint)" id="statTotal">/0</span></div>
+							<div class="stat-card"><div><span class="dot red"></span>OFFLINE</div><span class="accent" id="statOffline">0</span></div>
+							<div class="stat-card"><div><span class="dot"></span>CATEGORIES</div><span class="accent" id="statCats">0</span></div>
+						</div>
+					</div>
+				</div>
+
+				<!-- APPS + SEARCH -->
+				<div class="section">
+					<span class="label">APPS <span class="count" id="appCount">00</span></span>
+					<div class="line"></div>
+					<div class="search">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+						<input type="text" placeholder="Find an app..." class="search-input" id="search" />
+						<kbd class="kbd">/</kbd>
+					</div>
+				</div>
+
+				<!-- NEW: filter + view toolbar -->
+				<div class="toolbar">
+					<div class="chips" id="chips" role="tablist" aria-label="Filter by category"></div>
+					<div class="view-toggle" role="group" aria-label="Layout">
+						<button class="active" data-view="cards" aria-label="Card view" title="Cards">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+						</button>
+						<button data-view="compact" aria-label="Compact view" title="Compact">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+						</button>
+					</div>
+				</div>
+
+				<div class="app-grid" id="apps"></div>
+				<div class="no-results" id="noResults" hidden>No apps match “<span id="noResultsQ"></span>”.</div>
+
+				<!-- NEW: CONFIG -->
+				<div class="section">
+					<span class="label">CONFIG <span class="count">02</span></span>
+					<span class="new-tag">NEW</span>
+					<div class="line"></div>
+				</div>
+				<div class="config-grid">
+					<a class="config-card" href="https://login.tailscale.com/admin/machines" target="_blank" rel="noopener noreferrer">
+						<div class="icon" aria-hidden="true">
+							<i class="off"></i><i class="off"></i><i class="off"></i>
+							<i></i><i></i><i></i>
+							<i class="off"></i><i></i><i class="off"></i>
+						</div>
+						<div class="txt">
+							<div class="name">Tailscale</div>
+							<div class="sub">login.tailscale.com/admin</div>
+						</div>
+						<span class="go">
+							Portal
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+						</span>
+					</a>
+					<a class="config-card" style="--accent: #4a7fd4" href="http://localhost:8384" target="_blank" rel="noopener noreferrer">
+						<div class="icon svg" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" /><circle cx="18.5" cy="7.5" r="1.8" fill="currentColor" /><circle cx="6" cy="16.5" r="1.8" fill="currentColor" /><circle cx="17" cy="17.5" r="1.8" fill="currentColor" /><path d="M12 12 18.5 7.5M12 12 6 16.5M12 12l5 5.5" /></svg>
+						</div>
+						<div class="txt">
+							<div class="name">Syncthing</div>
+							<div class="sub">localhost:8384</div>
+						</div>
+						<span class="go">
+							Portal
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+						</span>
+					</a>
+				</div>
+
+				<div style="flex: 1"></div>
+
+				<!-- FOOTER -->
+				<div class="line"></div>
+				<div style="font-size: 0.8rem; color: var(--text); font-weight: bold">
+					Homebase <span style="font-weight: 400; color: var(--text-faint)"> - homelab dashboard</span>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			// Mirrors src/lib/data/sites.ts, plus a `category` field and extra sample apps.
+			// Colours come from one palette by index, so a new app only needs a name/port/category.
+			const palette = [
+				['232, 90, 122', '#e85a7a', '#39232f', '#f2a4b6'],
+				['224, 160, 32', '#e0a020', '#372d23', '#eecb84'],
+				['66, 80, 175', '#4250af', '#202237', '#979fd3'],
+				['74, 127, 212', '#4a7fd4', '#21293d', '#9cb9e7'],
+				['155, 107, 201', '#9b6bc9', '#2d263b', '#c8aee1'],
+				['232, 90, 60', '#e85a3c', '#392426', '#f2a494'],
+				['31, 157, 107', '#1f9d6b', '#1c2e28', '#8fd6b8'],
+				['48, 170, 190', '#30aabe', '#1c2c31', '#98d6df']
+			];
+			const apps = [
+				{ title: 'Transaction Management', desc: 'Management of transactions and analysis through dashboards.', port: 8080, cat: 'Tools' },
+				{ title: 'Hololive OCG', desc: 'Hololive OCG Card Browser', port: 8081, cat: 'Hobby' },
+				{ title: 'Immich', desc: 'Self-hosted photo and video backup and library.', port: 2283, cat: 'Media' },
+				{ title: 'Syncthing', desc: 'The RPI syncthing Management.', port: 8384, cat: 'Sync' },
+				{ title: 'Jellyfin', desc: 'All my Media is stored here. Videos of Hololive Concerts etc.', port: 8096, cat: 'Media' },
+				{ title: 'Asset Management', desc: 'Store all my wishlist and owned Merchandise like Figures / Acrylic Stands / Badges.', port: 8082, cat: 'Hobby' },
+				{ title: 'Home Assistant', desc: 'Lights, sensors and automations around the flat.', port: 8123, cat: 'Tools' },
+				{ title: 'Vaultwarden', desc: 'Password manager for the household.', port: 8222, cat: 'Tools', down: true },
+				{ title: 'Navidrome', desc: 'Music streaming server.', port: 4533, cat: 'Media' },
+				{ title: 'Paperless', desc: 'Scanned documents with OCR and tags.', port: 8000, cat: 'Tools' },
+				{ title: 'Nextcloud', desc: 'Files, calendar and contacts.', port: 8443, cat: 'Sync' },
+				{ title: 'Uptime Kuma', desc: 'Ping monitors for every service in the lab.', port: 3001, cat: 'Tools' },
+				{ title: 'Calibre Web', desc: 'E-book library.', port: 8083, cat: 'Media', down: true },
+				{ title: 'Grafana', desc: 'Metrics dashboards for the Pi.', port: 3000, cat: 'Tools' }
+			].map((a, i) => {
+				const [rgb, base, bg, hyper] = palette[i % palette.length];
+				return { ...a, sn: String(i + 1).padStart(2, '0'), style: `--color-border: rgba(${rgb}, 0.22); --color-base: ${base}; --color-bg: ${bg}; --color-hyper: ${hyper};` };
+			});
+
+			const cats = ['All', ...new Set(apps.map((a) => a.cat))];
+			let activeCat = 'All';
+			let query = '';
+			const grid = document.getElementById('apps');
+			const searchEl = document.getElementById('search');
+
+			const online = apps.filter((a) => !a.down).length;
+			document.getElementById('statOnline').textContent = online;
+			document.getElementById('statTotal').textContent = '/' + apps.length;
+			document.getElementById('statOffline').textContent = apps.length - online;
+			document.getElementById('statCats').textContent = cats.length - 1;
+
+			function renderChips() {
+				document.getElementById('chips').innerHTML = cats
+					.map((c) => {
+						const n = c === 'All' ? apps.length : apps.filter((a) => a.cat === c).length;
+						return `<button class="chip ${c === activeCat ? 'active' : ''}" role="tab" aria-selected="${c === activeCat}" data-cat="${c}">${c} <span>${n}</span></button>`;
+					})
+					.join('');
+			}
+
+			function render() {
+				const q = query.toLowerCase();
+				const shown = apps.filter(
+					(a) => (activeCat === 'All' || a.cat === activeCat) && (!q || (a.title + ' ' + a.desc + ' ' + a.port).toLowerCase().includes(q))
+				);
+				document.getElementById('appCount').textContent = String(shown.length).padStart(2, '0');
+				document.getElementById('noResults').hidden = shown.length > 0;
+				document.getElementById('noResultsQ').textContent = query || activeCat;
+				grid.innerHTML = shown
+					.map(
+						(a) => `
+				<button class="card" style="${a.style}">
+					<span class="bg-sn">${a.sn}</span>
+					<div class="head" style="margin-bottom: 10px; display: flex; justify-content: space-between;">
+						<div><span class="sn">${a.sn}</span></div>
+						<span class="status"><div class="dot ${a.down ? 'red' : 'green'}" style="margin-top: 2px;"></div>${a.down ? 'Offline' : 'Online'}</span>
+					</div>
+					<div class="title-wrap" style="margin-bottom: 12px;"><span class="title">${a.title}</span></div>
+					<div class="desc-wrap"><span class="desc">${a.desc}</span></div>
+					<div class="spacer" style="flex: 1;"></div>
+					<div class="foot" style="display: flex; justify-content: space-between; align-items: center;">
+						<div class="href">↗ localhost:${a.port}</div>
+						<span class="dot mini-dot ${a.down ? 'red' : 'green'}" title="${a.down ? 'Offline' : 'Online'}"></span>
+						<div class="open-btn">Open<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+					</div>
+				</button>`
+					)
+					.join('');
+			}
+
+			document.getElementById('chips').addEventListener('click', (e) => {
+				const b = e.target.closest('[data-cat]');
+				if (!b) return;
+				activeCat = b.dataset.cat;
+				renderChips();
+				render();
+			});
+			searchEl.addEventListener('input', () => {
+				query = searchEl.value.trim();
+				render();
+			});
+			document.addEventListener('keydown', (e) => {
+				if (e.key === '/' && document.activeElement !== searchEl) {
+					e.preventDefault();
+					searchEl.focus();
+				} else if (e.key === 'Escape' && document.activeElement === searchEl) {
+					searchEl.value = '';
+					query = '';
+					render();
+					searchEl.blur();
+				}
+			});
+			document.querySelectorAll('.view-toggle button').forEach((b) =>
+				b.addEventListener('click', () => {
+					document.querySelectorAll('.view-toggle button').forEach((x) => x.classList.toggle('active', x === b));
+					grid.classList.toggle('compact', b.dataset.view === 'compact');
+					try {
+						localStorage.setItem('hub-view', b.dataset.view);
+					} catch {}
+				})
+			);
+			try {
+				if (localStorage.getItem('hub-view') === 'compact') document.querySelector('[data-view="compact"]').click();
+			} catch {}
+
+			renderChips();
+			render();
+
+			const scroller = document.getElementById('scroller');
+			const nav = document.getElementById('nav');
+			scroller.addEventListener('scroll', () => nav.classList.toggle('scrolled', scroller.scrollTop > 4));
+
+			const fmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+			const tick = () => (document.getElementById('clock').textContent = fmt.format(new Date()));
+			tick();
+			setInterval(tick, 30000);
+		</script>
+	</body>
+</html>
