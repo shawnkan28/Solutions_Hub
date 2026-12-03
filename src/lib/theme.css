@@ -60,7 +60,9 @@ button {
 
 /* I want to have a standard way for a button to look like so this is to create a mock up of a button. Dont have to be actual */
 .mock-button {
-	width: 80px;
+	/* align-self because if parent is flex, this button height will expand to fit the parents height */
+	align-self: center; 
+	width: 85px;
 	background: var(--text-head);
 	color: var(--text-solid);
 	padding: 6px 12px;

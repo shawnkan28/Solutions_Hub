@@ -37,7 +37,7 @@
 		<div style="display: flex; justify-content: space-between;">
 			<div class="href">↗ {data.href.replace('http://', '')}</div>
 			<div class="mock-button">
-				Open<svg
+				Portal<svg
 					viewBox="0 0 24 24"
 					fill="none"
 					stroke="currentColor"
