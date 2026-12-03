@@ -5,7 +5,7 @@
 	import favicon from '$lib/assets/homebase-icon.svg';
 	import AppCard from '$lib/components/AppCard.svelte';
 	import Configs from '$lib/components/Configs.svelte';
-	import EmptyCard from '$lib/components/EmptyCard.svelte';
+	// import EmptyCard from '$lib/components/EmptyCard.svelte';
 	import { onMount } from 'svelte';
 	import SectionHead from '$lib/components/SectionHead.svelte';
 
@@ -65,8 +65,8 @@
 
 		<!-- FOOTER -->
 		<div class="line"></div>
-		<div style="font-size: .8rem; color: var(--text); font-weight: bold;">
-			Homebase <span style="font-weight: 400; color: var(--text-faint);"> - homelab dashboard</span>
+		<div style="font-size: .8rem; color: var(--text-head); font-weight: bold;">
+			Homebase <span style="font-weight: 400; color: var(--text-hint);"> - homelab dashboard</span>
 		</div>
 	</div>
 </div>
@@ -138,7 +138,7 @@
 	.nav-wrapper.scrolled {
 		background: rgba(0, 0, 0, 0.3);
 		backdrop-filter: blur(16px) saturate(1.4);
-		border-bottom-color: var(--border-accent);
+		border-bottom-color: var(--border-color-hover);
 	}
 	.nav {
 		display: flex;
@@ -154,12 +154,12 @@
 	}
 	.timer {
 		border: 1px solid var(--border-color);
-		color: var(--text-accent);
+		color: var(--text-desc);
 		padding: 10px 15px;
 		font-size: 0.9rem;
 		border-radius: 30px;
 		line-height: 1;
-		background: var(--bg-accent);
+		background: var(--bg-main);
 		font-family: var(--font-family-codish);
 	}
 	.toggle-icon {
@@ -169,20 +169,10 @@
 		border: 1px solid var(--border-color);
 		padding: 8px;
 		border-radius: 50%;
-		background: var(--bg-accent);
+		background: var(--bg-main);
 	}
 	.toggle-icon:hover {
-		border-color: var(--border-accent);
-	}
-	.section {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px 20px;
-		align-items: center;
-		font-size: 0.9rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		color: var(--text-accent);
+		border-color: var(--border-color-hover);
 	}
 	.search {
 		position: relative;
@@ -197,7 +187,7 @@
 		position: absolute;
 		width: 16px;
 		height: 16px;
-		color: var(--text-faint);
+		color: var(--text-hint);
 		top: 50%;
 		left: 0.9rem;
 		transform: translateY(-50%);
@@ -205,16 +195,16 @@
 	.search-input {
 		width: 100%;
 		border: none;
-		background: var(--bg-accent);
+		background: var(--bg-main);
 		padding: 0.6rem 2.6rem 0.6rem 2.5rem;
 		font: inherit;
 		font-size: 0.9rem;
 		border-radius: 999px;
 		border: 1px solid var(--border-color);
-		color: var(--text);
+		color: var(--text-head);
 		transition: all 0.1s ease;
 	}
 	.search-input:focus {
-		border-color: var(--text-faint);
+		border-color: var(--text-hint);
 	}
 </style>

@@ -32,15 +32,15 @@
 		gap: 30px;
 	}
 	.empty-card {
-		border: 1px dashed var(--text-faint);
-		background: var(--bg-accent);
+		border: 1px dashed var(--text-hint);
+		background: var(--bg-main);
         opacity: .5;
 		padding: 1rem 1.1rem;
 		border-radius: 15px;
 		height: 150px;
 		display: flex;
 		flex-direction: column;
-        color: var(--text-faint);
+        color: var(--text-hint);
 	}
     .empty-card .sn {
         font-family: var(--font-family-codish);
@@ -52,16 +52,16 @@
         justify-content: center;
         width: 26px;
         height: 26px;
-        border: 1px dashed var(--text-faint);
+        border: 1px dashed var(--text-hint);
         border-radius: 50%;
     }
     .empty-card .add-icon svg {
         width: 12px;
         height: 12px;
-        color: var(--text-accent);
+        color: var(--text-desc);
     }
     .empty-card .title {
-        color: var(--text-accent);
+        color: var(--text-desc);
         font-weight: bold;
         font-size: 1.2rem;
     }

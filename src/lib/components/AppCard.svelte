@@ -99,13 +99,13 @@
 		display: flex;
 		align-items: center;
 		border-radius: 20px;
-		background: var(--bg-accent);
+		background: var(--bg-main);
 		padding: 5px 15px;
 		opacity: 1;
 		z-index: 2;
 		gap: 5px;
 		line-height: 1;
-		color: var(--text-accent);
+		color: var(--text-desc);
 	}
 	.card .title {
 		font-size: 1.5rem;
@@ -114,7 +114,7 @@
 		display: inline-block;
 	}
 	.card .desc {
-		color: var(--text-accent);
+		color: var(--text-desc);
 	}
 	.card .href {
 		color: var(--color-hyper);
@@ -127,7 +127,7 @@
 	}
 	.open-btn {
 		width: 80px;
-		background: var(--text);
+		background: var(--text-head);
 		color: var(--color-bg);
 		padding: 6px 12px;
 		border-radius: 50px;
@@ -142,7 +142,7 @@
 	.card:hover .open-btn {
 		background: var(--color-base);
 		gap: 6px;
-		color: var(--text);
+		color: var(--text-head);
 	}
 	.open-btn svg {
 		margin-top: 2px;

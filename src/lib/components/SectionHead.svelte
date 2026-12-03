@@ -13,7 +13,7 @@
 <div class="section">
 	<span style="font-family: var(--font-family-codish); text-transform: uppercase;">
 		{title}
-		<span style="letter-spacing: 0; color: var(--text-faint);"
+		<span style="letter-spacing: 0; color: var(--text-hint);"
 			>{String(displayNum).padStart(2, '0')}</span
 		>
 	</span>
@@ -30,6 +30,6 @@
 		font-size: 0.9rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
-		color: var(--text-accent);
+		color: var(--text-desc);
 	}
 </style>

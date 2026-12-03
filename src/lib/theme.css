@@ -1,12 +1,15 @@
 :root {
 	font-size: 16px;
-	--text: #f2f0f7;
-	--text-accent: #a5a1b3;
-	--text-faint: #6f6b7d;
-	--bg-accent: rgba(30, 28, 38, 0.7);
-	--bg: #111015;
+	--text-head: #f2f0f7;
+	--text-desc: #a5a1b3;
+	/* Insignificant Text */
+	--text-hint: #6f6b7d;
+	/* default bg color */
+	--bg-main: rgba(30, 28, 38, 0.7);
 	--border-color: rgba(255, 255, 255, 0.08);
-	--border-accent: rgba(255, 255, 255, 0.16);
+	/* Hover will always be lighter so its the default */
+	--border-color-hover: rgba(255, 255, 255, 0.16); 
+	
 	--success: #1f9d6b;
 	--error: #d2475f;
 	--warning: #e0a020;
@@ -23,7 +26,7 @@ body {
 	flex-direction: column;
 	padding: 0;
 	margin: 0;
-	color: var(--text);
+	color: var(--text-head);
 	font-family:
 		'DM Sans',
 		'Segoe UI',

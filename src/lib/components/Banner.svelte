@@ -132,14 +132,14 @@
 
 {#snippet leftSide(timelabel: string)}
 	<div class="left-side">
-		<span style="font-size: 0.9rem; color: var(--text-accent);">
+		<span style="font-size: 0.9rem; color: var(--text-desc);">
 			{timelabel.includes('AM') ? 'Good Morning' : 'Good Evening'}
 		</span>
 		<div style="display: flex;">
 			<h1 class="title">Homebase</h1>
 			<div class="big-dot"></div>
 		</div>
-		<span style="color: var(--text-accent); margin-top: 20px;">Homelab dashboard.</span>
+		<span style="color: var(--text-desc); margin-top: 20px;">Homelab dashboard.</span>
 	</div>
 {/snippet}
 
@@ -149,7 +149,7 @@
 			<div class="card">
 				<div><span class="dot green"></span>ONLINE</div>
 				<span class="accent">{online}</span>
-				<span style="color: var(--text-faint);">/{totalOnline}</span>
+				<span style="color: var(--text-hint);">/{totalOnline}</span>
 			</div>
 			<div class="card">
 				<div><span class="dot red"></span>OFFLINE</div>
@@ -259,8 +259,8 @@
 		border: 1px solid var(--border-color);
 		padding: 1rem;
 		border-radius: 15px;
-		background: var(--bg-accent);
-		color: var(--text-accent);
+		background: var(--bg-main);
+		color: var(--text-desc);
 		letter-spacing: 0.1em;
 	}
 	.card div {
@@ -279,7 +279,7 @@
 	}
 	button {
 		display: flex;
-		background: var(--bg-accent);
+		background: var(--bg-main);
 		border: 1px solid var(--border-color);
 		padding: 5px 10px;
 		font-size: 0.8rem;
@@ -287,7 +287,7 @@
 		gap: 8px;
 		line-height: 1;
 		border-radius: 20px;
-		color: var(--text-accent);
+		color: var(--text-desc);
 		font-weight: 400;
 		letter-spacing: 0.1rem;
 		transition: 0.1s ease all;
@@ -298,7 +298,7 @@
 	}
 	button:hover {
 		color: white;
-		border-color: var(--border-accent);
+		border-color: var(--border-color-hover);
 	}
 	/* ############################################################################# */
 	/* STATS FOR MACHINE */
@@ -319,7 +319,7 @@
 		align-items: flex-end;
 	}
 	.stats label {
-		color: var(--text-accent);
+		color: var(--text-desc);
 		font-size: 0.7rem;
 		font-weight: 600;
 		flex: 1;
@@ -331,7 +331,7 @@
 	}
 	.stats .sub {
 		margin-left: 2px;
-		color: var(--text-faint);
+		color: var(--text-hint);
 	}
 	.pbar {
 		margin-top: 5px;
@@ -342,7 +342,7 @@
 	}
 	.progress {
 		height: 100%;
-		background: var(--border-accent);
+		background: var(--border-color-hover);
 		border-radius: 999px;
 		transition: width 0.3s ease-in-out;
 	}
