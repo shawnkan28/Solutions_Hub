@@ -36,7 +36,7 @@
 		<div style="flex: 1;"></div>
 		<div style="display: flex; justify-content: space-between;">
 			<div class="href">↗ {data.href.replace('http://', '')}</div>
-			<div class="open-btn">
+			<div class="mock-button">
 				Open<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -125,28 +125,13 @@
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
-	.open-btn {
-		width: 80px;
-		background: var(--text-head);
-		color: var(--color-bg);
-		padding: 6px 12px;
-		border-radius: 50px;
-		font-weight: 600;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 2px;
-		font-size: 0.9rem;
-		transition: all ease 0.2s;
-	}
-	.card:hover .open-btn {
+	.card:hover .mock-button {
 		background: var(--color-base);
 		gap: 6px;
 		color: var(--text-head);
 	}
-	.open-btn svg {
-		margin-top: 2px;
-		width: 16px;
-		height: 16px;
+	.mock-button {
+		color: var(--color-bg);
 	}
+
 </style>

@@ -4,6 +4,7 @@
 	--text-desc: #a5a1b3;
 	/* Insignificant Text */
 	--text-hint: #6f6b7d;
+	--text-solid: #111015;
 	/* default bg color */
 	--bg-main: rgba(30, 28, 38, 0.7);
 	--border-color: rgba(255, 255, 255, 0.08);
@@ -41,6 +42,7 @@ body {
 	height: 100vh;
 }
 
+/* I want to be able to make a div clickable. The best way is to use a button then unset the css */
 button {
 	border: none;
 	background: none;
@@ -54,6 +56,27 @@ button {
 	outline: none;
 	font: inherit;
 	text-align: inherit;
+}
+
+/* I want to have a standard way for a button to look like so this is to create a mock up of a button. Dont have to be actual */
+.mock-button {
+	width: 80px;
+	background: var(--text-head);
+	color: var(--text-solid);
+	padding: 6px 12px;
+	border-radius: 50px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	font-size: 0.9rem;
+	transition: all ease .2s;
+}
+.mock-button svg {
+	margin-top: 2px;
+	width: 16px;
+	height: 16px;
 }
 
 input:focus-visible {

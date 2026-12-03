@@ -19,10 +19,24 @@
 </div>
 
 {#snippet confCard(c: Conf)}
-	<div class="card">
+	<button class="card">
 		<img src={c.icon} alt="" />
-		{c.title}
-	</div>
+		<div>
+			<div class="title">{c.title}</div>
+			<div class="desc">{c.href}</div>
+		</div>
+		<div class="mock-button">
+			Portal <svg
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+			>
+		</div>
+	</button>
 {/snippet}
 
 <style>
@@ -32,14 +46,17 @@
 		gap: 30px;
 	}
 	.card {
+		display: flex;
+		gap: 15px;
+		color: var(--text-head);
 		border-radius: 10px;
-		border: rgba(255,255,255, 0.2) solid 1px;
+		border: var(--border-color) solid 1px;
 		padding: 15px;
-		background: white;
+		background: var(--bg-main);
 	}
 	.card img {
 		border-radius: 10px;
-		border: rgba(255,255,255, 0.2) solid 1px;
+		border: rgba(255, 255, 255, 0.2) solid 1px;
 		padding: 12px;
 		width: 50px;
 		height: 50px;
