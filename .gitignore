@@ -1,4 +1,5 @@
 node_modules
+!robot.txt
 
 # Output
 .output
@@ -21,6 +22,7 @@ Thumbs.db
 # Misc
 *.code-workspace
 mockup
+*.jsonl
 
 # Vite
 vite.config.js.timestamp-*

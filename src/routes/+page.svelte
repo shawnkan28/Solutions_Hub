@@ -5,11 +5,13 @@
 	import favicon from '$lib/assets/homebase-icon.svg';
 	import AppCard from '$lib/components/AppCard.svelte';
 	import Configs from '$lib/components/Configs.svelte';
+	import { type JsonFormat } from '$lib/types';
 	// import EmptyCard from '$lib/components/EmptyCard.svelte';
 	import { onMount } from 'svelte';
 	import SectionHead from '$lib/components/SectionHead.svelte';
 
 	let statuses = $state<Record<number, boolean>>({});
+	let backupLogs = $state<JsonFormat[]>([]);
 	let searchText = $state('');
 	let y = $state(0); // used to check if scrolled
 
@@ -23,12 +25,18 @@
 	const numOffline = $derived(Object.values(statuses).filter((up) => !up).length);
 	const numOnline = $derived(apps.length - numOffline);
 
-	async function refresh() {
+	async function load() {
 		const res = await fetch('/api/status');
 		for (const r of await res.json()) statuses[r.id] = r.up;
+
+		// Get Backup Logs
+		const logRes = await fetch('/api/logs');
+		if (logRes.ok) {
+			backupLogs = await logRes.json();
+		}
 	}
 
-	onMount(refresh);
+	onMount(load);
 </script>
 
 <div
@@ -63,6 +71,9 @@
 
 		<!-- CONFIG -->
 		<Configs />
+
+		<!-- Backup Log status -->
+		{JSON.stringify(backupLogs)}
 
 		<!-- FOOTER -->
 		<div class="line"></div>
