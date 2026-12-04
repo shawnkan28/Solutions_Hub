@@ -115,6 +115,11 @@
 	}
 	.card .desc {
 		color: var(--text-desc);
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
 	}
 	.card .href {
 		color: var(--color-hyper);
