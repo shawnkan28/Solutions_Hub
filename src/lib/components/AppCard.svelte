@@ -1,7 +1,19 @@
 <script lang="ts">
 	import { apps } from '$lib/data/sites';
+	
+	interface Props {
+		statuses: Record<number, boolean>,
+		searchText?: string
+	}
 
-	const { statuses }: { statuses: Record<number, boolean> } = $props();
+	const { statuses, searchText }: Props = $props();
+	// let appList = $state(apps);
+	const appList = $derived.by(() => {
+		if(!searchText || searchText === "") return apps;
+		const q = searchText?.trim().toLowerCase();
+		return apps.filter(f => f.title.toLowerCase().includes(q))
+	})
+
 
 	function clickApp(url: string) {
 		window.location.href = url;
@@ -9,7 +21,7 @@
 </script>
 
 <div class="wrapper">
-	{#each apps as app (app.id)}
+	{#each appList as app (app.id)}
 		{@render appCard(app)}
 	{/each}
 </div>
@@ -138,5 +150,4 @@
 	.mock-button {
 		color: var(--color-bg);
 	}
-
 </style>

@@ -10,6 +10,7 @@
 	import SectionHead from '$lib/components/SectionHead.svelte';
 
 	let statuses = $state<Record<number, boolean>>({});
+	let searchText = $state('');
 	let y = $state(0); // used to check if scrolled
 
 	const now = useClock();
@@ -51,7 +52,7 @@
 		{@render searchbar()}
 
 		<!-- APPS -->
-		<AppCard {statuses} />
+		<AppCard {statuses} {searchText} />
 
 		<!-- EMPTY SLOTS  -->
 		<!-- <SectionHead title="open slots" displayNum={6 - apps.length} />
@@ -107,7 +108,12 @@
 				stroke-linecap="round"
 				><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg
 			>
-			<input type="text" placeholder="Find an app..." class="search-input" />
+			<input
+				type="text"
+				placeholder="Find an app..."
+				class="search-input"
+				bind:value={searchText}
+			/>
 		</div>
 	</SectionHead>
 {/snippet}
