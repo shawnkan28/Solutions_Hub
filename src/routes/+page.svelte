@@ -5,6 +5,7 @@
 	import favicon from '$lib/assets/homebase-icon.svg';
 	import AppCard from '$lib/components/AppCard.svelte';
 	import Configs from '$lib/components/Configs.svelte';
+	import CalendarMap from '$lib/components/CalendarMap.svelte';
 	import { type JsonFormat } from '$lib/types';
 	// import EmptyCard from '$lib/components/EmptyCard.svelte';
 	import { onMount } from 'svelte';
@@ -56,6 +57,9 @@
 			cats={0}
 		/>
 
+		<!-- Backup Log status -->
+		<CalendarMap logs={backupLogs}/>
+
 		<!-- SEARCH BAR -->
 		{@render searchbar()}
 
@@ -71,9 +75,6 @@
 
 		<!-- CONFIG -->
 		<Configs />
-
-		<!-- Backup Log status -->
-		{JSON.stringify(backupLogs)}
 
 		<!-- FOOTER -->
 		<div class="line"></div>
