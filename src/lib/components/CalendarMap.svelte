@@ -1,13 +1,151 @@
 <script lang="ts">
-	import type { JsonFormat } from '$lib/types';
-    // TODO: use cal-heatmap to draw this chart. it has a svelte librariy
-    // https://svelte.dev/playground/aa417cca2aff48ba804f1e7c32086271?version=5.45.3
+	import { formatDate } from '$lib/utils';
+
+	export type DayMeta = {
+		status: 'neutral' | 'success' | 'warning' | 'error' | '';
+		tooltip: string;
+	};
+	type DateKey = `${number}-${number}-${number}`;
+	export type CalendarData = Record<DateKey, DayMeta>;
 	interface Props {
-		logs: JsonFormat[];
+		days: CalendarData;
 	}
-	const { logs }: Props = $props();
+
+	const { days }: Props = $props();
+	const NUM_CELLS = 366; // leap year has 366 days.
+	const NUM_ROWS = 7;
+	const YEAR = new Date().getFullYear();
+	const OFFSET = new Date(YEAR, 0, 1).getDay();
+
+	// I know the day and i know the grid x,y. Now i need to convert that to a date
+	function getDate(row: number, col: number) {
+		const dayIndex = 1 - OFFSET + row + col * 7;
+		return formatDate(new Date(YEAR, 0, dayIndex));
+	}
+
+	// This function takes the input of the date + class and convert it to which cell is which date
+	function setRowData(numCells: number, rowNum: number) {
+		const columns = Array.from({ length: numCells }, (_, i) => {
+			const cellDate = getDate(rowNum, i);
+			if (!days)
+				return {
+					date: cellDate,
+					class: 'neutral'
+				};
+
+			const cls = days[cellDate as DateKey]?.status ?? '';
+			return { date: cellDate, class: cls };
+		});
+		return columns;
+	}
+
+	const numCols = Math.ceil(NUM_CELLS / NUM_ROWS);
+	const rows = Array.from({ length: NUM_ROWS }, (_, i) => {
+		return setRowData(numCols, i);
+	});
+
+	// Labels
+	const months = [
+		'Jan',
+		'Feb',
+		'Mar',
+		'Apr',
+		'May',
+		'Jun',
+		'Jul',
+		'Aug',
+		'Sep',
+		'Oct',
+		'Nov',
+		'Dec'
+	];
 </script>
 
-<div>{JSON.stringify(logs)}</div>
+<div style="display: flex; gap: 5px;">
+	<div style="display:flex; flex-direction: column; flex: 1;">
+		<!-- Month Header -->
+		<div class="months-label">
+			{#each months as month (month)}
+				<span>{month}</span>
+			{/each}
+		</div>
+		<!-- Day Cells -->
+		<div class="wrapper">
+			{#each rows as row, index (index)}
+				<div class="row">
+					{#each row as column (column.date)}
+						<span class={'cell ' + (column.class ?? '')}></span>
+					{/each}
+				</div>
+			{/each}
+		</div>
+	</div>
+</div>
 
-<style></style>
+<style>
+	.wrapper {
+		overflow: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		height: 100%;
+	}
+	.months-label {
+		color: var(--text-hint);
+		font-size: 0.8rem;
+		display: flex;
+		margin-bottom: 0px;
+	}
+	.months-label span {
+		flex: 1;
+		text-align: center;
+	}
+	.row {
+		display: flex;
+		gap: 5px;
+	}
+	.row:first-child {
+		margin-top: 5px;
+	}
+	.row:last-child {
+		margin-bottom: 5px;
+	}
+	.cell {
+		--cell-border: 1px;
+		border-radius: 3px;
+		border: var(--cell-border) solid var(--border-color);
+		min-width: 11px;
+		aspect-ratio: 1/1;
+		flex: 1;
+		display: inline-block;
+		transition: all 0.1s ease;
+	}
+	.cell.neutral {
+		background: var(--bg-main);
+		border: var(--cell-border) dashed var(--border-color-hover);
+	}
+	.cell.success {
+		background: var(--success);
+		border: solid var(--cell-border) var(--success);
+	}
+	.cell.warning {
+		background: var(--warning);
+		border: solid var(--cell-border) var(--warning);
+	}
+	.cell.error {
+		background: var(--error);
+		border: solid var(--cell-border) var(--error);
+	}
+	.cell.success:hover,
+	.cell.error:hover,
+	.cell.warning:hover {
+		cursor: pointer;
+		border-color: var(--text-head);
+		border-width: var(--cell-border);
+	}
+	.cell.neutral:hover {
+		cursor: pointer;
+		border-color: var(--text-desc);
+		border-style: solid;
+	}
+</style>
