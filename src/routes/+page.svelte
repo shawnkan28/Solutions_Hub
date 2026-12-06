@@ -98,22 +98,18 @@
 			cats={0}
 		/>
 
-		<!-- Backup Log status -->
-		<CalendarMap days={backupLogs} />
-		<!-- <div style="height: 164px;"></div> -->
-
 		<!-- SEARCH BAR -->
 		{@render searchbar()}
 
 		<!-- APPS -->
 		<AppCard {statuses} {searchText} />
 
-		<!-- EMPTY SLOTS  -->
-		<!-- <SectionHead title="open slots" displayNum={6 - apps.length} />
-		<EmptyCard numEmpty={6 - apps.length} /> -->
-
 		<!-- Extra Padding between rows -->
 		<div></div>
+
+		<!-- Backup Log status -->
+		<SectionHead title="Backups" displayNum={apps.length} />
+		<CalendarMap days={backupLogs} />
 
 		<!-- CONFIG -->
 		<Configs />
@@ -174,7 +170,7 @@
 
 {#snippet tooltipContent({ arr, dt }: { arr: JsonFormat[]; dt: string })}
 	<div>
-		<div>
+		<div class="tt-title">
 			{new Date(dt).toLocaleDateString('en-US', {
 				day: 'numeric',
 				month: 'short',
@@ -182,19 +178,40 @@
 				weekday: 'short'
 			})}
 		</div>
-		<div>
-			{arr.filter((f) => f.status === 'fail').length === arr.length
-				? 'All failed'
-				: arr.filter((f) => f.status === 'fail').length > 0
-					? 'Some failed'
-					: 'All succeeded'}
-		</div>
-		<div>
-			{arr.filter((f) => f.status === 'fail').length === arr.length
-				? `0/${arr.length}`
-				: arr.filter((f) => f.status === 'fail').length > 0
-					? `${arr.filter((f) => f.status === 'fail').length}/${arr.length}`
-					: `${arr.length}/${arr.length}`}
+		<div class="tt-content">
+			<span
+				class="tt-point"
+				style="--bg-color: var(--{arr.length === 0
+					? 'neutral'
+					: arr.filter((f) => f.status === 'fail').length === arr.length
+						? 'error'
+						: arr.filter((f) => f.status === 'fail').length > 0
+							? 'warning'
+							: 'success'});"
+			></span>
+			{#if arr.length === 0}
+				Didn't run
+			{:else}
+				<div>
+					{arr.filter((f) => f.status === 'fail').length === arr.length
+						? 'All failed'
+						: arr.filter((f) => f.status === 'fail').length > 0
+							? 'Some failed'
+							: 'All succeeded'}
+				</div>
+				·
+				<div>
+					{arr.filter((f) => f.status === 'fail').length === arr.length
+						? `0/${arr.length} ok`
+						: arr.filter((f) => f.status === 'fail').length > 0
+							? `${arr.filter((f) => f.status === 'fail').length}/${arr.length} ok`
+							: `${arr.length}/${arr.length} ok`}
+				</div>
+				·
+				<div>
+					{(arr.reduce((sum, d) => sum + d.duration_s, 0) / 60).toFixed(2)} min
+				</div>
+			{/if}
 		</div>
 	</div>
 {/snippet}
@@ -293,5 +310,26 @@
 	}
 	.search-input:focus {
 		border-color: var(--text-hint);
+	}
+	.tt-title {
+		color: var(--text-head);
+		font-weight: bold;
+		font-size: 1rem;
+		margin-bottom: 5px;
+	}
+	.tt-content {
+		color: var(--text-desc);
+		font-size: round(0.9rem, 2px);
+		display: flex;
+		gap: 5px;
+		align-items: center;
+	}
+	.tt-point::after {
+		content: '';
+		display: block;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background-color: var(--bg-color);
 	}
 </style>

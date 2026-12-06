@@ -79,18 +79,21 @@
 		height: 100%;
 	}
 	.tooltip {
+		min-width: 40px;
+		min-height: 20px;
 		background: black;
 		z-index: 5;
 		position: fixed;
 		pointer-events: none;
 		/* transform: translate(50%, 6px); */
 		white-space: nowrap;
-		border-radius: 5px;
-		border: solid 1px var(--border-color);
+		border-radius: 15px;
+		border: solid 1px var(--border-color-hover);
 		background: var(--bg-root);
+		overflow: hidden;
 	}
 	.tooltip-content {
-		padding: 5px 10px;
+		padding: 10px 15px;
 		background: var(--bg-main);
 	}
 	.tooltip.above {
