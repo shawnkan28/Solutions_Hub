@@ -71,6 +71,7 @@
 
 		<!-- Backup Log status -->
 		<CalendarMap days={backupLogs} />
+		<!-- <div style="height: 164px;"></div> -->
 
 		<!-- SEARCH BAR -->
 		{@render searchbar()}

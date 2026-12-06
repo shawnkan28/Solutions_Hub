@@ -3,7 +3,7 @@
 
 	interface Props {
 		tooltipText: string;
-		tooltipHeight: number;
+		tooltipHeight?: number;
 		children?: Snippet;
 	}
 	// x is the center of the element, 

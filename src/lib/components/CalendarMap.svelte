@@ -150,7 +150,7 @@
 
 	.cell.neutral {
 		background: var(--bg-main);
-		border: var(--cell-border) dashed var(--border-color-hover);
+		border: var(--cell-border) solid var(--border-color);
 	}
 
 	.cell.success {
