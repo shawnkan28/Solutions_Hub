@@ -9,6 +9,7 @@
 	import { onMount } from 'svelte';
 	import SectionHead from '$lib/components/SectionHead.svelte';
 	import { type JsonFormat } from '$lib/types';
+	import { formatDate } from '$lib/utils';
 
 	let statuses = $state<Record<number, boolean>>({});
 	let backupLogs = $state.raw<CalendarData>({});
@@ -33,6 +34,28 @@
 				: 'success';
 	}
 
+	function padDays(logs: CalendarData): CalendarData {
+		const output = { ...logs };
+		const firstDay = new Date(new Date().getFullYear(), 0, 1); // First day of the year
+		const offset = 1 - firstDay.getDay();
+		const year = new Date().getFullYear();
+		const firstDate = new Date(year, 0, offset); // first date to show on calendar
+
+		for (
+			let dt = firstDate;
+			dt <= new Date();
+			dt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1)
+		) {
+			// do this only if the key doesnt exist.
+			output[formatDate(dt) as DateKey] ??= {
+				status: 'neutral',
+				tooltip: { snippet: tooltipContent, data: { arr: [], dt: formatDate(dt) } }
+			};
+		}
+
+		return output;
+	}
+
 	async function load() {
 		const res = await fetch('/api/status');
 		for (const r of await res.json()) statuses[r.id] = r.up;
@@ -42,7 +65,7 @@
 		if (logRes.ok) {
 			// Process Server Data to CalendarMap
 			const data: Record<DateKey, JsonFormat[]> = await logRes.json();
-			backupLogs = Object.fromEntries(
+			const tmp: CalendarData = Object.fromEntries(
 				Object.entries(data).map(([dt, arr]) => [
 					dt,
 					{
@@ -51,6 +74,7 @@
 					}
 				])
 			);
+			backupLogs = padDays(tmp);
 		}
 	}
 

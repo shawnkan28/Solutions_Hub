@@ -39,13 +39,14 @@
 						class: ''
 					};
 				let cls, tt;
-				// Date not found in input data
+				
 				if (new Date(cellDate).getTime() > new Date().getTime()) {
 					cls = '';
 					tt = '';
 				} else if (!days[cellDate as DateKey]?.status) {
+					// Date not found in input data
 					cls = 'neutral';
-					tt = '';
+					tt = "Didn't Run";
 				} else {
 					cls = days[cellDate as DateKey].status;
 					tt = days[cellDate as DateKey].tooltip;
