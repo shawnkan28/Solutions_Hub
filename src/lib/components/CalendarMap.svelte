@@ -1,14 +1,17 @@
 <script lang="ts">
-	import { formatDate } from '$lib/utils';
+	import {
+		formatDate
+	} from '$lib/utils';
+	import Tooltip from './Tooltip.svelte';
 
 	export type DayMeta = {
 		status: 'neutral' | 'success' | 'warning' | 'error' | '';
 		tooltip: string;
 	};
 	export type DateKey = `${number}-${number}-${number}`;
-	export type CalendarData = Record<DateKey, DayMeta>;
+	export type CalendarData = Record < DateKey, DayMeta > ;
 	interface Props {
-		days?: CalendarData;
+		days ? : CalendarData;
 	}
 
 	const { days }: Props = $props();
@@ -25,7 +28,9 @@
 
 	// This function takes the input of the date + class and convert it to which cell is which date
 	function setRowData(numCells: number, rowNum: number) {
-		const columns = Array.from({ length: numCells }, (_, i) => {
+		const columns = Array.from({
+			length: numCells
+		}, (_, i) => {
 			const cellDate = getDate(rowNum, i);
 			if (!days)
 				return {
@@ -41,14 +46,20 @@
 			} else {
 				cls = days[cellDate as DateKey].status;
 			}
-			return { date: cellDate, class: cls, tooltip: cellDate };
+			return {
+				date: cellDate,
+				class: cls,
+				tooltip: cellDate
+			};
 		});
 		return columns;
 	}
 
 	const numCols = Math.ceil(NUM_CELLS / NUM_ROWS);
 	const rows = $derived(
-		Array.from({ length: NUM_ROWS }, (_, i) => {
+		Array.from({
+			length: NUM_ROWS
+		}, (_, i) => {
 			return setRowData(numCols, i);
 		})
 	);
@@ -83,7 +94,8 @@
 			{#each rows as row, index (index)}
 				<div class="row">
 					{#each row as column (column.date)}
-						<span class={'cell ' + (column.class ?? '')} title={column.tooltip}></span>
+						<span class={'cell ' + (column.class ?? '')}>
+							<Tooltip tooltipText="test" /></span>
 					{/each}
 				</div>
 			{/each}
@@ -99,26 +111,32 @@
 		gap: 5px;
 		height: 100%;
 	}
+
 	.months-label {
 		color: var(--text-hint);
 		font-size: 0.8rem;
 		display: flex;
 		margin-bottom: 0px;
 	}
+
 	.months-label span {
 		flex: 1;
 		text-align: center;
 	}
+
 	.row {
 		display: flex;
 		gap: 5px;
 	}
+
 	.row:first-child {
 		margin-top: 5px;
 	}
+
 	.row:last-child {
 		margin-bottom: 5px;
 	}
+
 	.cell {
 		--cell-border: 1px;
 		border-radius: 3px;
@@ -129,22 +147,27 @@
 		display: inline-block;
 		transition: all 0.1s ease;
 	}
+
 	.cell.neutral {
 		background: var(--bg-main);
 		border: var(--cell-border) dashed var(--border-color-hover);
 	}
+
 	.cell.success {
 		background: var(--success);
 		border: solid var(--cell-border) var(--success);
 	}
+
 	.cell.warning {
 		background: var(--warning);
 		border: solid var(--cell-border) var(--warning);
 	}
+
 	.cell.error {
 		background: var(--error);
 		border: solid var(--cell-border) var(--error);
 	}
+
 	.cell.success:hover,
 	.cell.error:hover,
 	.cell.warning:hover {
@@ -152,6 +175,7 @@
 		border-color: var(--text-head);
 		border-width: var(--cell-border);
 	}
+
 	.cell.neutral:hover {
 		cursor: pointer;
 		border-color: var(--text-desc);
