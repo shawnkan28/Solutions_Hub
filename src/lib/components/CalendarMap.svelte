@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { formatDate } from '$lib/utils';
+	import type { Snippet } from 'svelte';
 	import Tooltip from './Tooltip.svelte';
 
 	export type DayMeta = {
 		status: 'neutral' | 'success' | 'warning' | 'error' | '';
-		tooltip: string;
+		tooltip: { snippet: Snippet<[any]>; data: unknown } | string; // eslint-disable-line @typescript-eslint/no-explicit-any
 	};
 	export type DateKey = `${number}-${number}-${number}`;
 	export type CalendarData = Record<DateKey, DayMeta>;
@@ -102,8 +103,12 @@
 				<div class="row">
 					{#each row as column (column.date)}
 						<span class={'cell ' + (column.class ?? '')}>
-							{#if column.tooltip !== ''}
-								<Tooltip tooltipText="test" />
+							{#if typeof column.tooltip === 'string'}
+								<Tooltip tooltipText={column.tooltip} />
+							{:else if column.tooltip}
+								<Tooltip>
+									{@render column.tooltip.snippet(column.tooltip.data)}
+								</Tooltip>
 							{/if}
 						</span>
 					{/each}

@@ -11,7 +11,7 @@
 	import { type JsonFormat } from '$lib/types';
 
 	let statuses = $state<Record<number, boolean>>({});
-	let backupLogs = $state<CalendarData>({});
+	let backupLogs = $state.raw<CalendarData>({});
 	let searchText = $state('');
 	let y = $state(0); // used to check if scrolled
 
@@ -25,8 +25,12 @@
 	const numOffline = $derived(Object.values(statuses).filter((up) => !up).length);
 	const numOnline = $derived(apps.length - numOffline);
 
-	function getStatus(arr:JsonFormat[]) {
-		return arr.filter(f => f.status === "fail").length === arr.length ? "error" : arr.filter(f => f.status === "fail").length > 0 ? "warning" : "success"
+	function getStatus(arr: JsonFormat[]) {
+		return arr.filter((f) => f.status === 'fail').length === arr.length
+			? 'error'
+			: arr.filter((f) => f.status === 'fail').length > 0
+				? 'warning'
+				: 'success';
 	}
 
 	async function load() {
@@ -37,15 +41,16 @@
 		const logRes = await fetch('/api/logs');
 		if (logRes.ok) {
 			// Process Server Data to CalendarMap
-			const data:Record<DateKey, JsonFormat[]> = await logRes.json();
+			const data: Record<DateKey, JsonFormat[]> = await logRes.json();
 			backupLogs = Object.fromEntries(
 				Object.entries(data).map(([dt, arr]) => [
-					dt, {
+					dt,
+					{
 						status: getStatus(arr),
-						tooltip: ""
+						tooltip: { snippet: tooltipContent, data: { arr, dt } }
 					}
 				])
-			)
+			);
 		}
 	}
 
@@ -141,6 +146,19 @@
 			/>
 		</div>
 	</SectionHead>
+{/snippet}
+
+{#snippet tooltipContent({ arr, dt }: { arr: JsonFormat[]; dt: string })}
+	<div>
+		<div>
+			{new Date(dt).toLocaleDateString('en-US', {
+				day: 'numeric',
+				month: 'short',
+				year: 'numeric',
+				weekday: 'short'
+			})}
+		</div>
+	</div>
 {/snippet}
 
 <style>
