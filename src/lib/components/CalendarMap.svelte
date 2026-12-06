@@ -1,7 +1,5 @@
 <script lang="ts">
-	import {
-		formatDate
-	} from '$lib/utils';
+	import { formatDate } from '$lib/utils';
 	import Tooltip from './Tooltip.svelte';
 
 	export type DayMeta = {
@@ -9,9 +7,9 @@
 		tooltip: string;
 	};
 	export type DateKey = `${number}-${number}-${number}`;
-	export type CalendarData = Record < DateKey, DayMeta > ;
+	export type CalendarData = Record<DateKey, DayMeta>;
 	interface Props {
-		days ? : CalendarData;
+		days?: CalendarData;
 	}
 
 	const { days }: Props = $props();
@@ -28,40 +26,49 @@
 
 	// This function takes the input of the date + class and convert it to which cell is which date
 	function setRowData(numCells: number, rowNum: number) {
-		const columns = Array.from({
-			length: numCells
-		}, (_, i) => {
-			const cellDate = getDate(rowNum, i);
-			if (!days)
+		const columns = Array.from(
+			{
+				length: numCells
+			},
+			(_, i) => {
+				const cellDate = getDate(rowNum, i);
+				if (!days)
+					return {
+						date: cellDate,
+						class: ''
+					};
+				let cls, tt;
+				// Date not found in input data
+				if (new Date(cellDate).getTime() > new Date().getTime()) {
+					cls = '';
+					tt = '';
+				} else if (!days[cellDate as DateKey]?.status) {
+					cls = 'neutral';
+					tt = '';
+				} else {
+					cls = days[cellDate as DateKey].status;
+					tt = days[cellDate as DateKey].tooltip;
+				}
 				return {
 					date: cellDate,
-					class: ''
+					class: cls,
+					tooltip: tt
 				};
-			let cls;
-			// Date not found in input data
-			if (new Date(cellDate).getTime() > new Date().getTime()) {
-				cls = '';
-			} else if (!days[cellDate as DateKey]?.status) {
-				cls = 'neutral';
-			} else {
-				cls = days[cellDate as DateKey].status;
 			}
-			return {
-				date: cellDate,
-				class: cls,
-				tooltip: cellDate
-			};
-		});
+		);
 		return columns;
 	}
 
 	const numCols = Math.ceil(NUM_CELLS / NUM_ROWS);
 	const rows = $derived(
-		Array.from({
-			length: NUM_ROWS
-		}, (_, i) => {
-			return setRowData(numCols, i);
-		})
+		Array.from(
+			{
+				length: NUM_ROWS
+			},
+			(_, i) => {
+				return setRowData(numCols, i);
+			}
+		)
 	);
 
 	// Labels
@@ -95,7 +102,10 @@
 				<div class="row">
 					{#each row as column (column.date)}
 						<span class={'cell ' + (column.class ?? '')}>
-							<Tooltip tooltipText="test" /></span>
+							{#if column.tooltip !== ''}
+								<Tooltip tooltipText="test" />
+							{/if}
+						</span>
 					{/each}
 				</div>
 			{/each}
