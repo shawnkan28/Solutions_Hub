@@ -90,7 +90,7 @@
 	];
 </script>
 
-<div style="display: flex; gap: 5px;">
+<div style="display: flex; gap: 5px; overflow: auto;">
 	<div style="display:flex; flex-direction: column; flex: 1;">
 		<!-- Month Header -->
 		<div class="months-label">
@@ -104,7 +104,7 @@
 				<div class="row">
 					{#each row as column (column.date)}
 						<span class={'cell ' + (column.class ?? '')}>
-							{#if typeof column.tooltip === 'string'}
+							{#if typeof column.tooltip === 'string' && column.tooltip !== ""}
 								<Tooltip tooltipText={column.tooltip} />
 							{:else if column.tooltip}
 								<Tooltip>
@@ -121,7 +121,6 @@
 
 <style>
 	.wrapper {
-		overflow: auto;
 		display: flex;
 		flex-direction: column;
 		gap: 5px;

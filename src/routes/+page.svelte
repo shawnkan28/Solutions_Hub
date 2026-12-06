@@ -182,6 +182,20 @@
 				weekday: 'short'
 			})}
 		</div>
+		<div>
+			{arr.filter((f) => f.status === 'fail').length === arr.length
+				? 'All failed'
+				: arr.filter((f) => f.status === 'fail').length > 0
+					? 'Some failed'
+					: 'All succeeded'}
+		</div>
+		<div>
+			{arr.filter((f) => f.status === 'fail').length === arr.length
+				? `0/${arr.length}`
+				: arr.filter((f) => f.status === 'fail').length > 0
+					? `${arr.filter((f) => f.status === 'fail').length}/${arr.length}`
+					: `${arr.length}/${arr.length}`}
+		</div>
 	</div>
 {/snippet}
 

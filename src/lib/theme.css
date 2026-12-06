@@ -5,6 +5,8 @@
 	/* Insignificant Text */
 	--text-hint: #6f6b7d;
 	--text-solid: #111015;
+	/* background color of body so that child can have the transparency. */
+	--bg-root: #111015;
 	/* default bg color */
 	--bg-main: rgba(30, 28, 38, 0.7);
 	--border-color: rgba(255, 255, 255, 0.08);
@@ -35,7 +37,7 @@ body {
 		-apple-system,
 		Roboto,
 		sans-serif;
-	background-color: #111015;
+	background-color: var(--bg-root);
 	background-image:
 		radial-gradient(60rem 40rem at 100% -10%, rgba(232, 90, 122, 0.16), transparent 60%),
 		radial-gradient(50rem 40rem at -10% 0%, rgba(120, 90, 220, 0.18), transparent 60%);
