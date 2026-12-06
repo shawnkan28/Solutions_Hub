@@ -30,18 +30,28 @@
 			if (!days)
 				return {
 					date: cellDate,
-					class: 'neutral'
+					class: ''
 				};
-			const cls = days[cellDate as DateKey]?.status ?? '';
-			return { date: cellDate, class: cls };
+			let cls;
+			// Date not found in input data
+			if (new Date(cellDate).getTime() > new Date().getTime()) {
+				cls = '';
+			} else if (!days[cellDate as DateKey]?.status) {
+				cls = 'neutral';
+			} else {
+				cls = days[cellDate as DateKey].status;
+			}
+			return { date: cellDate, class: cls, tooltip: cellDate };
 		});
 		return columns;
 	}
 
 	const numCols = Math.ceil(NUM_CELLS / NUM_ROWS);
-	const rows = Array.from({ length: NUM_ROWS }, (_, i) => {
-		return setRowData(numCols, i);
-	});
+	const rows = $derived(
+		Array.from({ length: NUM_ROWS }, (_, i) => {
+			return setRowData(numCols, i);
+		})
+	);
 
 	// Labels
 	const months = [
@@ -73,7 +83,7 @@
 			{#each rows as row, index (index)}
 				<div class="row">
 					{#each row as column (column.date)}
-						<span class={'cell ' + (column.class ?? '')}></span>
+						<span class={'cell ' + (column.class ?? '')} title={column.tooltip}></span>
 					{/each}
 				</div>
 			{/each}
