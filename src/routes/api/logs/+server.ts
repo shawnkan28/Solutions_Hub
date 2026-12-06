@@ -2,6 +2,7 @@ import { json } from '@sveltejs/kit';
 import { readFile } from 'node:fs/promises';
 import { BACKUP_LOG } from '$lib/server/config';
 import { type JsonFormat } from '$lib/types';
+import { formatDate } from '$lib/utils';
 
 export async function GET() {
 	let text: string;
@@ -21,5 +22,14 @@ export async function GET() {
 			continue;
 		}
 	}
-	return json(results);
+
+	// Convert it to a format that CalendarMap can accept
+	const tmpData: Record<string, JsonFormat[]> = {};
+	for (const run of results) {
+		const day = formatDate(new Date(run.started));
+
+		(tmpData[day] ??= []).push(run);
+	}
+
+	return json(tmpData);
 }

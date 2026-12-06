@@ -5,10 +5,10 @@
 		status: 'neutral' | 'success' | 'warning' | 'error' | '';
 		tooltip: string;
 	};
-	type DateKey = `${number}-${number}-${number}`;
+	export type DateKey = `${number}-${number}-${number}`;
 	export type CalendarData = Record<DateKey, DayMeta>;
 	interface Props {
-		days: CalendarData;
+		days?: CalendarData;
 	}
 
 	const { days }: Props = $props();
@@ -32,7 +32,6 @@
 					date: cellDate,
 					class: 'neutral'
 				};
-
 			const cls = days[cellDate as DateKey]?.status ?? '';
 			return { date: cellDate, class: cls };
 		});

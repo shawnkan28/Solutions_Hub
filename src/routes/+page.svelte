@@ -5,14 +5,13 @@
 	import favicon from '$lib/assets/homebase-icon.svg';
 	import AppCard from '$lib/components/AppCard.svelte';
 	import Configs from '$lib/components/Configs.svelte';
-	import CalendarMap from '$lib/components/CalendarMap.svelte';
-	import { type JsonFormat } from '$lib/types';
-	// import EmptyCard from '$lib/components/EmptyCard.svelte';
+	import CalendarMap, { type CalendarData, type DateKey } from '$lib/components/CalendarMap.svelte';
 	import { onMount } from 'svelte';
 	import SectionHead from '$lib/components/SectionHead.svelte';
+	import { type JsonFormat } from '$lib/types';
 
 	let statuses = $state<Record<number, boolean>>({});
-	let backupLogs = $state<JsonFormat[]>([]);
+	let backupLogs = $state<CalendarData>({});
 	let searchText = $state('');
 	let y = $state(0); // used to check if scrolled
 
@@ -26,6 +25,10 @@
 	const numOffline = $derived(Object.values(statuses).filter((up) => !up).length);
 	const numOnline = $derived(apps.length - numOffline);
 
+	function getStatus(arr:JsonFormat[]) {
+		return arr.filter(f => f.status === "fail").length === arr.length ? "error" : arr.filter(f => f.status === "fail").length > 0 ? "warning" : "success"
+	}
+
 	async function load() {
 		const res = await fetch('/api/status');
 		for (const r of await res.json()) statuses[r.id] = r.up;
@@ -33,7 +36,16 @@
 		// Get Backup Logs
 		const logRes = await fetch('/api/logs');
 		if (logRes.ok) {
-			backupLogs = await logRes.json();
+			// Process Server Data to CalendarMap
+			const data:Record<DateKey, JsonFormat[]> = await logRes.json();
+			backupLogs = Object.fromEntries(
+				Object.entries(data).map(([dt, arr]) => [
+					dt, {
+						status: getStatus(arr),
+						tooltip: ""
+					}
+				])
+			)
 		}
 	}
 
@@ -58,7 +70,7 @@
 		/>
 
 		<!-- Backup Log status -->
-		<CalendarMap logs={backupLogs}/>
+		<CalendarMap days={backupLogs} />
 
 		<!-- SEARCH BAR -->
 		{@render searchbar()}
