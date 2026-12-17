@@ -1,6 +1,6 @@
 # The following script is used for SVELTE
 # define the engine to create the image. use the following to build node apps
-FROM node:24-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 # This is not the name of the app but just specifying to the name of the container to do its work in.
 WORKDIR /app 
 
