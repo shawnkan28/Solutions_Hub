@@ -12,7 +12,7 @@ README.*
 
 # Ignore for npm
 node_modules
-data
+data/*
 
 # Ignore for sveltekit
 .svelte-kit
